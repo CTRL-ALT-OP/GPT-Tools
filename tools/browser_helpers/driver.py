@@ -1,3 +1,4 @@
+import contextlib
 import sys
 from typing import Any
 
@@ -45,20 +46,13 @@ def _wrap_quit(driver):
     def quiet_quit():
         if orig_quit is None:
             return
-        try:
+        with contextlib.suppress(Exception):
             orig_quit()
-        except OSError:
-            # Handles invalid handle errors that can surface during interpreter shutdown.
-            pass
-        except Exception:
-            pass
 
     driver.quit = quiet_quit  # type: ignore[attr-defined]
-    try:
+    with contextlib.suppress(Exception):
         # Avoid undetected-chromedriver calling quit again during GC.
         driver.__del__ = lambda self=driver: None  # type: ignore[assignment]
-    except Exception:
-        pass
     return driver
 
 
@@ -81,4 +75,3 @@ def create_chrome_driver(headless: bool = False):
 
     driver.set_page_load_timeout(20)
     return _wrap_quit(driver)
-

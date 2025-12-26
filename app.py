@@ -19,10 +19,10 @@ def load_api_key() -> str:
     key_path = Path("gpt.key")
     if not key_path.exists():
         raise FileNotFoundError("Missing gpt.key file with your API key.")
-    key = key_path.read_text().strip()
-    if not key:
+    if key := key_path.read_text().strip():
+        return key
+    else:
         raise ValueError("gpt.key is empty.")
-    return key
 
 
 app = Flask(__name__)

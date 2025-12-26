@@ -38,4 +38,3 @@ def run(query: str, max_results: int | None = None) -> str:
     limit = max_results or 10
     trimmed = results[:limit]
     return json.dumps(trimmed, ensure_ascii=False)
-

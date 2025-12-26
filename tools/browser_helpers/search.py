@@ -1,3 +1,4 @@
+import contextlib
 import time
 from typing import Dict, List
 
@@ -35,9 +36,7 @@ def _extract_results(page_source: str, is_scholar: bool) -> List[Dict[str, str]]
                 results.append({"url": url, "title": title, "snippet": snippet})
     else:
         # Modern Google layout: anchors with class zReHs contain the title; snippets are nearby VwiC3b blocks.
-        anchors = soup.select("a.zReHs")
-        if not anchors:
-            anchors = soup.select("a h3")
+        anchors = soup.select("a.zReHs") or soup.select("a h3")
         for a_tag in anchors:
             h3 = a_tag.select_one("h3")
             url = a_tag.get("href")
@@ -50,18 +49,17 @@ def _extract_results(page_source: str, is_scholar: bool) -> List[Dict[str, str]]
     return results
 
 
-def _run_search(query: str, base_url: str, result_selector: str) -> List[Dict[str, str]]:
+def _run_search(
+    query: str, base_url: str, result_selector: str
+) -> List[Dict[str, str]]:
     driver = create_chrome_driver()
     try:
         driver.get(base_url.format(query=query))
         # Allow the page to settle without failing hard on slow elements.
-        try:
+        with contextlib.suppress(Exception):
             WebDriverWait(driver, 8).until(
                 EC.presence_of_element_located((By.CSS_SELECTOR, result_selector))
             )
-        except Exception:
-            # Continue with whatever content is available.
-            pass
         time.sleep(1.5)  # allow lazy-loaded snippets to render
         return _extract_results(driver.page_source, "scholar.google" in base_url)
     finally:
@@ -96,4 +94,3 @@ def perform_scholar_search(query: str) -> List[Dict[str, str]]:
                 "snippet": f"Error: {exc}",
             }
         ]
-
