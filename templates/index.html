@@ -29,6 +29,33 @@
               placeholder="Ask the model to do something..."
               required
             ></textarea>
+
+            <div class="grid-2">
+              <div class="form-field">
+                <label for="model-select">Model</label>
+                <select id="model-select" name="model">
+                  <option value="gpt-5.2" selected>gpt-5.2</option>
+                  <option value="gpt-5-mini">gpt-5 mini</option>
+                  <option value="gpt-5.2-pro">gpt-5.2 pro</option>
+                  <option value="gpt-4.1">gpt-4.1</option>
+                  <option value="gpt-4o">gpt-4o</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="reasoning-select">Reasoning effort</label>
+                <select id="reasoning-select" name="reasoning">
+                  <option value="">default</option>
+                  <option value="low">low</option>
+                  <option value="medium">medium</option>
+                  <option value="high">high</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="toggle">
+              <input type="checkbox" id="default-tools-toggle" />
+              <span>Add default tools (code_interpreter, web_search)</span>
+            </label>
             <button type="submit" id="submit-btn">Send</button>
           </form>
 

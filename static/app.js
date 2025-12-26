@@ -7,6 +7,9 @@ const toolCount = document.getElementById("tool-count");
 const form = document.getElementById("chat-form");
 const promptInput = document.getElementById("prompt");
 const submitBtn = document.getElementById("submit-btn");
+const modelSelect = document.getElementById("model-select");
+const reasoningSelect = document.getElementById("reasoning-select");
+const defaultToolsToggle = document.getElementById("default-tools-toggle");
 
 const toolEntries = new Map();
 
@@ -71,7 +74,12 @@ async function handleSubmit(event) {
   setStatus("thinking");
   submitBtn.disabled = true;
 
-  const payload = { prompt: promptInput.value };
+  const payload = {
+    prompt: promptInput.value,
+    model: modelSelect.value,
+    reasoning_effort: reasoningSelect.value || null,
+    use_default_tools: defaultToolsToggle.checked,
+  };
 
   try {
     const response = await fetch("/api/chat", {
