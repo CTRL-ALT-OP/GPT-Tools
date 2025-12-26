@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GPT Tools Runner</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <h1>GPT Tool Runner</h1>
+          <p class="muted">
+            Send a prompt and watch the model call custom tools.
+          </p>
+        </div>
+        <div class="chip">Dark mode</div>
+      </header>
+
+      <main class="layout">
+        <section class="panel">
+          <form id="chat-form" class="form">
+            <label for="prompt">Prompt</label>
+            <textarea
+              id="prompt"
+              name="prompt"
+              rows="4"
+              placeholder="Ask the model to do something..."
+              required
+            ></textarea>
+            <button type="submit" id="submit-btn">Send</button>
+          </form>
+
+          <section class="panel-block">
+            <div class="section-header">
+              <h2>Available Tools</h2>
+              <span id="tool-count" class="muted">0 loaded</span>
+            </div>
+            <ul id="tool-registry" class="list"></ul>
+          </section>
+        </section>
+
+        <section class="panel">
+          <div class="panel-block">
+            <div class="section-header">
+              <h2>Tool Calls</h2>
+              <span class="muted">Live as the model runs</span>
+            </div>
+            <ul id="tool-list" class="list call-list"></ul>
+          </div>
+
+          <div class="panel-block">
+            <div class="section-header">
+              <h2>Final Response</h2>
+              <span class="muted">Shown after the model finishes</span>
+            </div>
+            <div id="final-message" class="output"></div>
+            <div id="error-message" class="error"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer id="status-bar" class="status">Status: idle</footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
