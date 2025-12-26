@@ -157,16 +157,16 @@ def _chat_stream(
     use_default_tools: bool,
 ) -> Iterable[str]:
     yield _event("status", {"value": "thinking"})
-    max_turns = 8
+    max_turns = 100
 
     tools_payload: List[Dict[str, Any]] = list(TOOL_SPECS)
     if use_default_tools:
-        tools_payload = tools_payload + DEFAULT_TOOLS
+        tools_payload += DEFAULT_TOOLS
 
     # Responses API expects a list of structured input items.
     input_messages: List[Any] = [{"type": "message", "role": "user", "content": prompt}]
 
-    for turn in range(max_turns):
+    for _ in range(max_turns):
         request_kwargs = _build_response_request(
             model=model,
             reasoning_effort=reasoning_effort,
@@ -246,16 +246,13 @@ def _chat_stream(
             yield _event("status", {"value": "running tool"})
             continue
 
-        final_message = "".join(text_parts).strip()
-        if final_message:
+        if final_message := "".join(text_parts).strip():
             yield _event("final", {"message": final_message})
             yield _event("status", {"value": "done"})
-            return
         else:
             yield _event("error", {"message": "Model returned no text."})
             yield _event("status", {"value": "error"})
-            return
-
+        return
     yield _event("error", {"message": "Max tool iterations reached."})
     yield _event("status", {"value": "error"})
 
